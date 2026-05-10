@@ -1,0 +1,52 @@
+<div class="page">
+  <div class="card">
+    <h1>Simple Calculator</h1>
+
+    <div class="row">
+      <label>
+        Start
+        <input type="number" [(ngModel)]="start" />
+      </label>
+
+      <label>
+        Amount
+        <input type="number" [(ngModel)]="amount" />
+      </label>
+    </div>
+
+    <div class="actions">
+      <button (click)="open('Add')">Add</button>
+      <button (click)="open('Subtract')">Subtract</button>
+    </div>
+  </div>
+
+  <div *ngIf="modalOpen" class="modal-backdrop" (click)="closeModal()">
+    <div class="modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div class="modal-title">{{ modalTitle }}</div>
+        <button class="modal-close" (click)="closeModal()" aria-label="Close">×</button>
+      </div>
+
+      <div class="modal-body">
+        <ng-container *ngIf="modalError; else showResult">
+          <div class="error">{{ modalError }}</div>
+        </ng-container>
+
+        <ng-template #showResult>
+          <div class="result" *ngIf="modalResult !== undefined">
+            Result: <strong>{{ modalResult }}</strong>
+          </div>
+          <div class="hint" *ngIf="modalResult === undefined && !modalError">
+            Calculating...
+          </div>
+        </ng-template>
+      </div>
+
+      <div class="modal-footer">
+        <span class="footer-text">{{ modalFooterText }}</span>
+        <button class="footer-btn" (click)="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
