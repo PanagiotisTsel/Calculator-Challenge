@@ -1,0 +1,43 @@
+# =====================
+# Node / Angular
+# =====================
+**/node_modules/
+**/dist/
+**/.angular/
+**/.angular/cache/
+**/out-tsc/
+
+# If you generate coverage reports
+**/coverage/
+**/.nyc_output/
+
+# Environment files (uncomment if you keep them)
+# **/.env
+
+# =====================
+# VSCode
+# =====================
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# =====================
+# .NET
+# =====================
+**/bin/
+**/obj/
+
+# =====================
+# OS / Editor
+# =====================
+.DS_Store
+*.swp
+*~
+
+# =====================
+# Misc
+# =====================
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
